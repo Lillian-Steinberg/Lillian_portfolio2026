@@ -148,3 +148,9 @@ body { font-size: 24px; }
 @media (prefers-reduced-motion: reduce) {
   .footer-main { transition: none; }
 }
+
+/* Requested home-page text sizes, overriding responsive defaults above. */
+.story .story-copy .story-sentence { font-size: 36px; }
+.hero-copy h1 { font-size: 52px; font-weight: 300; }
+.hero-copy h1 > span { font-weight: 300; }
+.hero-copy h1 strong { font-weight: 700; }
