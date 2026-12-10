@@ -123,6 +123,9 @@
 .footer-heading { display: block; font: 600 clamp(30px, 4vw, 54px)/1.08 var(--sans); letter-spacing: -.06em; }
 .footer-arrow { flex: 0 0 auto; align-self: flex-end; font-size: 24px; }
 
+/* Default body text on the main and contact pages. */
+body { font-size: 24px; }
+
 @media (min-width: 1500px) {
   .story, .photo-grid, .story-copy { min-height: 440px; }
   .photo-grid img { min-height: 424px; }
