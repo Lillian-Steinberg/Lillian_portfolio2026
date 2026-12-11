@@ -4,12 +4,30 @@
 .back-link, .project-pagination a { display: inline-block; padding: 12px 15px; background: var(--cream); box-shadow: var(--soft-shadow); color: var(--ink); font-size: 11px; text-decoration: none; }
 .back-link { padding-top: 13px; }
 .project-page { max-width: 1600px; margin: 0 auto; padding: 35px 8.3vw 70px; }
+.project-page.product-gallery { width: 100%; max-width: none; padding: 92px 2.8vw 100px; }
 .project-intro { max-width: 680px; margin-bottom: 25px; padding: clamp(28px, 4vw, 52px); background: var(--cream); box-shadow: var(--soft-shadow); color: var(--ink); }
 .project-intro .eyebrow { color: var(--muted); }
 .project-intro h1 { margin: 0; font: 600 clamp(48px, 7vw, 86px)/1.02 var(--sans); letter-spacing: -.065em; }
 .project-intro h1 em { font-style: normal; font-weight: 400; }
 .project-intro > p:last-child { max-width: 410px; margin: 22px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .image-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(120px, 14vw)); gap: 18px; align-items: stretch; padding: 20px 0 42px; }
+.mosaic-product { grid-template-rows: repeat(5, minmax(180px, 22vw)); gap: clamp(12px, 1.4vw, 20px); padding: 18px 0 44px; }
+.mosaic-product .tile { margin: -4px; }
+.mosaic-product .tile:nth-child(1) { grid-column: 1 / 5; grid-row: 1; transform: translate(8px, 8px) rotate(-.5deg); }
+.mosaic-product .tile:nth-child(2) { grid-column: 5 / 9; grid-row: 1; transform: translate(-5px, -10px) rotate(.4deg); }
+.mosaic-product .tile:nth-child(3) { grid-column: 9 / 13; grid-row: 1; transform: translate(-8px, 6px) rotate(-.3deg); }
+.mosaic-product .tile:nth-child(4) { grid-column: 1 / 4; grid-row: 2; transform: translate(10px, -6px) rotate(.4deg); }
+.mosaic-product .tile:nth-child(5) { grid-column: 4 / 8; grid-row: 2; transform: translate(-5px, 9px) rotate(-.3deg); }
+.mosaic-product .tile:nth-child(6) { grid-column: 8 / 13; grid-row: 2; transform: translate(8px, -7px) rotate(.3deg); }
+.mosaic-product .tile:nth-child(7) { grid-column: 1 / 6; grid-row: 3; transform: translate(-8px, 8px) rotate(-.3deg); }
+.mosaic-product .tile:nth-child(8) { grid-column: 6 / 9; grid-row: 3; transform: translate(6px, -10px) rotate(.5deg); }
+.mosaic-product .tile:nth-child(9) { grid-column: 9 / 13; grid-row: 3; transform: translate(-4px, 7px) rotate(-.3deg); }
+.mosaic-product .tile:nth-child(10) { grid-column: 1 / 5; grid-row: 4; transform: translate(9px, -8px) rotate(.3deg); }
+.mosaic-product .tile:nth-child(11) { grid-column: 5 / 10; grid-row: 4; transform: translate(-6px, 8px) rotate(-.4deg); }
+.mosaic-product .tile:nth-child(12) { grid-column: 10 / 13; grid-row: 4; transform: translate(5px, -9px) rotate(.3deg); }
+.mosaic-product .tile:nth-child(13) { grid-column: 1 / 4; grid-row: 5; transform: translate(-7px, 7px) rotate(-.3deg); }
+.mosaic-product .tile:nth-child(14) { grid-column: 4 / 9; grid-row: 5; transform: translate(8px, -8px) rotate(.4deg); }
+.mosaic-product .tile:nth-child(15) { grid-column: 9 / 13; grid-row: 5; transform: translate(-5px, 6px) rotate(-.4deg); }
 .tile { position: relative; z-index: 0; margin: 0; min-width: 0; transition: transform .25s ease, z-index .25s ease; }
 .tile:hover { z-index: 2; transform: scale(1.025); }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; background: #d3d0c8; }
@@ -45,9 +63,14 @@
 @media (max-width: 700px) {
   .project-header { padding: 20px 6vw; }
   .project-page { padding: 20px 6vw 48px; }
+  .project-page.product-gallery { padding: 72px 4vw 85px; }
   .project-intro { padding: 26px; }
   .project-intro h1 { font-size: clamp(46px, 11vw, 70px); }
   .image-mosaic { grid-template-rows: repeat(3, minmax(100px, 25vw)); gap: 10px; padding: 12px 0 30px; }
+  .image-mosaic.mosaic-product { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(145px, 42vw)); gap: 12px; }
+  .image-mosaic.mosaic-product .tile { grid-column: span 3; grid-row: auto; margin: -3px; }
+  .image-mosaic.mosaic-product .tile:nth-child(odd) { transform: translate(-5px, 5px) rotate(-.35deg); }
+  .image-mosaic.mosaic-product .tile:nth-child(even) { transform: translate(5px, -5px) rotate(.35deg); }
   .tile-a { grid-column: 1 / 7; grid-row: 1 / 3; }
   .tile-b { grid-column: 8 / 13; grid-row: 1 / 2; }
   .tile-c { grid-column: 8 / 13; grid-row: 2 / 4; }
