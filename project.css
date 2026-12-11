@@ -12,7 +12,10 @@
 .project-intro > p:last-child { max-width: 410px; margin: 22px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .image-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(120px, 14vw)); gap: 18px; align-items: stretch; padding: 20px 0 42px; }
 .image-mosaic.fit-screen-gallery { height: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(4px, .8vw, 12px); align-items: stretch; padding: 8px; }
-.image-mosaic.fit-screen-gallery.mosaic-lifestyle { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.image-mosaic.fit-screen-gallery.mosaic-lifestyle { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mosaic-lifestyle .tile:nth-child(5) { grid-column: 3; grid-row: 2; }
+.mosaic-lifestyle .tile:nth-child(6) { grid-column: 1; grid-row: 3; }
+.mosaic-lifestyle .tile:nth-child(7) { grid-column: 3; grid-row: 3; }
 .fit-screen-gallery .tile { display: flex; align-items: center; justify-content: center; min-height: 0; margin: -3px; }
 .fit-screen-gallery .tile img { width: auto; height: auto; max-width: 108%; max-height: 108%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(23,20,18,.24)); }
 .fit-screen-gallery .tile:nth-child(odd) { transform: translate(-3px, 4px) rotate(-.35deg); }
