@@ -14,7 +14,7 @@
 .image-mosaic.fit-screen-gallery { height: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(4px, .8vw, 12px); align-items: stretch; padding: 8px; }
 .image-mosaic.fit-screen-gallery.mosaic-lifestyle { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fit-screen-gallery .tile { display: flex; align-items: center; justify-content: center; min-height: 0; margin: -3px; }
-.fit-screen-gallery .tile img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.fit-screen-gallery .tile img { width: auto; height: auto; max-width: 108%; max-height: 108%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(23,20,18,.24)); }
 .fit-screen-gallery .tile:nth-child(odd) { transform: translate(-3px, 4px) rotate(-.35deg); }
 .fit-screen-gallery .tile:nth-child(even) { transform: translate(3px, -4px) rotate(.35deg); }
 .tile { position: relative; z-index: 0; margin: 0; min-width: 0; transition: transform .25s ease, z-index .25s ease; }
