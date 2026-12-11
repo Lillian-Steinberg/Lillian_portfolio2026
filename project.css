@@ -1,5 +1,5 @@
 /* Shared styling for the five individual project image mosaics. */
-.project-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 25px 5.2vw; }
+.project-header { position: fixed; top: 0; left: 0; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; padding: 25px 5.2vw; }
 .project-header .wordmark { text-decoration: none; }
 .back-link, .project-pagination a { display: inline-block; padding: 12px 15px; background: var(--cream); box-shadow: var(--soft-shadow); color: var(--ink); font-size: 11px; text-decoration: none; }
 .back-link { padding-top: 13px; }
@@ -39,7 +39,8 @@
 .mosaic-green .tile-c { grid-column: 9 / 13; grid-row: 2 / 4; transform: translate(8px, 8px); }
 .mosaic-green .tile-d { grid-column: 2 / 7; grid-row: 3 / 4; transform: translateY(-10px); }
 .mosaic-green .tile-e { grid-column: 5 / 10; grid-row: 2 / 3; transform: translateY(8px); }
-.project-pagination { display: flex; justify-content: space-between; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+.project-pagination { position: fixed; right: 5.2vw; bottom: 25px; left: 5.2vw; z-index: 5; display: flex; justify-content: space-between; gap: 20px; pointer-events: none; }
+.project-pagination a { pointer-events: auto; }
 .project-pagination a:hover, .back-link:hover { background: #fff6e8; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 700px) {
   .project-header { padding: 20px 6vw; }
