@@ -54,9 +54,10 @@ a { color: inherit; }
 .photo-grid.photo-grid-interiors img { height: auto; min-height: 0; object-fit: contain; }
 .photo-grid.photo-grid-squares { grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; align-items: start; align-self: center; min-height: 0; }
 .photo-grid.photo-grid-squares img { height: auto; min-height: 0; aspect-ratio: 1; object-fit: cover; }
-.story-animation { --animation-preview-height: clamp(220px, 24vw, 300px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px; }
-.story-animation .animation-preview { display: block; width: 100%; height: var(--animation-preview-height); margin: 24px 0; object-fit: cover; background: #d3d0c8; }
-.story-animation .story-copy { grid-column: 2; grid-row: 1; height: var(--animation-preview-height); }
+.story-animation { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px; }
+.story-animation .animation-preview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #d3d0c8; }
+.story-animation .story-copy { grid-column: 2; grid-row: 1; aspect-ratio: 88 / 45; min-height: 0; margin: 0; padding: clamp(16px, 2vw, 32px); }
+.story-animation .story-sentence { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.08; }
 .story-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; margin: 24px; padding: 40px clamp(28px, 4vw, 58px); background: var(--cream); box-shadow: var(--soft-shadow); color: var(--ink); }
 .story-link { color: inherit; text-decoration: none; transition: background-color .2s ease, box-shadow .2s ease; }
 .story-link:hover { background-color: #fff6e8; box-shadow: 0 16px 36px rgba(17, 5, 9, .27), 0 3px 10px rgba(17, 5, 9, .14); }
@@ -99,10 +100,11 @@ a { color: inherit; }
   .story { grid-template-columns: 1fr; min-height: 0; }
   .story .photo-grid, .story-reverse .photo-grid { order: 1; min-height: 0; padding: 7px; }
   .story .story-copy, .story-reverse .story-copy { order: 2; min-height: 245px; margin: 14px; padding: 30px 8vw; }
-  .story-animation { --animation-preview-height: auto; gap: 5px; padding: 7px; }
+  .story-animation { gap: 5px; padding: 7px; }
   .story-animation .animation-preview { height: auto; margin: 0; aspect-ratio: 16 / 9; }
-  .story-animation .story-copy { grid-column: 1; grid-row: auto; order: 1; height: auto; }
+  .story-animation .story-copy { grid-column: 1; grid-row: auto; order: 1; height: auto; aspect-ratio: auto; }
   .story-animation .animation-preview:last-child { order: 2; }
+  .story-animation .story-sentence { font-size: clamp(30px, 6vw, 44px); }
   .photo-grid { gap: 5px; }
   .photo-grid img { height: clamp(150px, 42vw, 260px); min-height: 0; }
   .story-copy .eyebrow { margin-bottom: 14px; }
