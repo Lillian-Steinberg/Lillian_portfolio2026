@@ -1,9 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
-
 /* Project row cards and alternating image/text layout. */
 .story { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); border-top: 0; margin-bottom: 18px; }
 .story-reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.story.story-animation { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+.story.story-animation { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
 .photo-grid { min-height: 370px; }
 .photo-grid img { min-height: 354px; }
 .story-copy {
@@ -16,10 +14,10 @@
   max-width: 100%;
   margin: 0;
   color: var(--ink);
-  font: 300 clamp(48px, 6vw, 78px)/1.08 var(--sans);
+  font: 400 clamp(48px, 6vw, 78px)/1.08 var(--display);
   letter-spacing: -.065em;
 }
-.story-sentence strong { font-weight: 700; }
+.story-sentence strong { font-weight: 400; }
 
 /* One-line wordmark and light/strong hero heading. */
 .wordmark { white-space: nowrap; }
@@ -32,11 +30,11 @@
 }
 .hero-copy h1 {
   color: var(--cream);
-  font-weight: 300;
+  font-weight: 400;
   text-shadow: 0 3px 18px rgba(17, 5, 9, .54), 0 1px 4px rgba(17, 5, 9, .38);
 }
-.hero-copy h1 > span { font-weight: 300; }
-.hero-copy h1 strong { font-weight: 700; }
+.hero-copy h1 > span { font-weight: 400; }
+.hero-copy h1 strong { font-weight: 400; }
 
 /* Full-width statement with a centered, overlapping strip of square images. */
 .beyond-work { position: relative; margin: 76px 0 96px; padding-bottom: 34px; }
@@ -120,8 +118,9 @@
 .footer-main:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
 .footer-copy { display: block; }
 .footer-copy .eyebrow { display: block; margin-bottom: 18px; color: var(--muted); font-size: 15px; }
-.footer-heading { display: block; font: 600 clamp(30px, 4vw, 54px)/1.08 var(--sans); letter-spacing: -.06em; }
+.footer-heading { display: block; font: 400 clamp(30px, 4vw, 54px)/1.08 var(--display); letter-spacing: -.06em; }
 .footer-arrow { flex: 0 0 auto; align-self: flex-end; font-size: 24px; }
+.story.story-animation .story-copy { align-items: center; text-align: center; }
 .story.story-animation .story-sentence { font-size: 36px; line-height: 1.08; }
 
 /* Default body text on the main and contact pages. */
@@ -133,7 +132,7 @@ body { font-size: 24px; }
 }
 @media (max-width: 760px) {
   .story, .story-reverse { grid-template-columns: minmax(0, 1fr); margin-bottom: 12px; }
-  .story.story-animation { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+  .story.story-animation { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
   .story .photo-grid, .story-reverse .photo-grid { order: 1; min-height: 0; }
   .story .story-copy, .story-reverse .story-copy { order: 2; min-height: 245px; margin: 14px; padding: 30px 8vw; }
   .story.story-animation .story-copy { grid-column: 2; grid-row: 1; order: 0; min-height: 0; margin: 0; padding: clamp(6px, 1.5vw, 11px); aspect-ratio: auto; }
@@ -155,9 +154,12 @@ body { font-size: 24px; }
 
 /* Requested home-page text sizes, overriding responsive defaults above. */
 .story:not(.story-animation) .story-copy .story-sentence { font-size: 36px; }
-.hero-copy h1 { font-size: 140px; font-weight: 300; }
-.hero-copy h1 > span { font-weight: 300; }
-.hero-copy h1 strong { font-weight: 700; }
+.hero-copy h1 { font-size: 140px; font-weight: 400; }
+.hero-copy h1 > span { font-weight: 400; }
+.hero-copy h1 strong { font-weight: 400; }
 @media (max-width: 760px) {
   .hero-copy h1 { font-size: clamp(42px, 10vw, 66px); }
+}
+@media (max-width: 420px) {
+  .story.story-animation .story-sentence { font-size: clamp(20px, 6vw, 27px); }
 }

@@ -7,7 +7,7 @@
 .project-page.fit-screen-gallery { width: 100%; max-width: none; height: 100svh; padding: 66px 2.8vw 68px; }
 .project-intro { max-width: 680px; margin-bottom: 25px; padding: clamp(28px, 4vw, 52px); background: var(--cream); box-shadow: var(--soft-shadow); color: var(--ink); }
 .project-intro .eyebrow { color: var(--muted); }
-.project-intro h1 { margin: 0; font: 600 clamp(48px, 7vw, 86px)/1.02 var(--sans); letter-spacing: -.065em; }
+.project-intro h1 { margin: 0; font: 400 clamp(48px, 7vw, 86px)/1.02 var(--display); letter-spacing: -.065em; }
 .project-intro h1 em { font-style: normal; font-weight: 400; }
 .project-intro > p:last-child { max-width: 410px; margin: 22px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .image-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(120px, 14vw)); gap: 18px; align-items: stretch; padding: 20px 0 42px; }
