@@ -1,7 +1,7 @@
 /* Shared styling for the individual project galleries. */
 .project-header { position: fixed; top: 0; left: 0; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; padding: 25px 5.2vw; }
 .project-header .wordmark { text-decoration: none; }
-.back-link, .project-pagination a { display: inline-block; padding: 12px 15px; background: var(--cream); box-shadow: var(--soft-shadow); color: var(--ink); font-size: 11px; text-decoration: none; }
+.back-link, .project-pagination a { display: inline-block; padding: 12px 15px; background: var(--cream); box-shadow: var(--soft-shadow); color: var(--ink); font-family: var(--sans); font-size: 11px; font-weight: 400; text-decoration: none; }
 .back-link { padding-top: 13px; }
 .project-page { max-width: 1600px; margin: 0 auto; padding: 35px 8.3vw 70px; }
 .project-page.fit-screen-gallery { width: 100%; max-width: none; height: 100svh; padding: 66px 2.8vw 68px; }
@@ -33,7 +33,7 @@
 .tile { position: relative; z-index: 0; margin: 0; min-width: 0; transition: transform .25s ease, z-index .25s ease; }
 .tile:hover { z-index: 2; transform: scale(1.025); }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; background: #d3d0c8; }
-.tile figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 25px 12px 10px; color: var(--ink); background: linear-gradient(transparent, rgba(245,237,223,.96)); font-size: 9px; font-weight: 600; letter-spacing: .08em; }
+.tile figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 25px 12px 10px; color: var(--ink); background: linear-gradient(transparent, rgba(245,237,223,.96)); font-family: var(--sans); font-size: 9px; font-weight: 400; letter-spacing: .08em; }
 .tile-a { grid-column: 1 / 6; grid-row: 1 / 3; transform: translateY(8px); }
 .tile-b { grid-column: 7 / 12; grid-row: 1 / 2; transform: translateY(-8px); }
 .tile-c { grid-column: 8 / 13; grid-row: 2 / 4; transform: translate(-10px, 8px); }
