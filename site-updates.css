@@ -3,6 +3,7 @@
 /* Project row cards and alternating image/text layout. */
 .story { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); border-top: 0; margin-bottom: 18px; }
 .story-reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.story.story-animation { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr); }
 .photo-grid { min-height: 370px; }
 .photo-grid img { min-height: 354px; }
 .story-copy {
@@ -118,7 +119,7 @@
 }
 .footer-main:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
 .footer-copy { display: block; }
-.footer-copy .eyebrow { display: block; margin-bottom: 18px; color: var(--muted); }
+.footer-copy .eyebrow { display: block; margin-bottom: 18px; color: var(--muted); font-size: 15px; }
 .footer-heading { display: block; font: 600 clamp(30px, 4vw, 54px)/1.08 var(--sans); letter-spacing: -.06em; }
 .footer-arrow { flex: 0 0 auto; align-self: flex-end; font-size: 24px; }
 
@@ -131,8 +132,13 @@ body { font-size: 24px; }
 }
 @media (max-width: 760px) {
   .story, .story-reverse { grid-template-columns: minmax(0, 1fr); margin-bottom: 12px; }
+  .story.story-animation { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr); }
   .story .photo-grid, .story-reverse .photo-grid { order: 1; min-height: 0; }
   .story .story-copy, .story-reverse .story-copy { order: 2; min-height: 245px; margin: 14px; padding: 30px 8vw; }
+  .story.story-animation .story-copy { grid-column: 2; grid-row: 1; order: 0; min-height: 0; margin: 0; padding: clamp(6px, 1.5vw, 11px); }
+  .story.story-animation .animation-preview:first-child { grid-column: 1; grid-row: 1; }
+  .story.story-animation .animation-preview:last-child { grid-column: 3; grid-row: 1; order: 0; }
+  .story.story-animation .story-sentence { font-size: clamp(11px, 3vw, 18px); line-height: 1.06; }
   .story-sentence { font-size: clamp(38px, 9vw, 60px); }
   .beyond-work { margin: 52px 0 72px; }
   .beyond-heading { min-height: 280px; padding: 32px 6vw clamp(130px, 37vw, 290px); }
@@ -148,7 +154,7 @@ body { font-size: 24px; }
 }
 
 /* Requested home-page text sizes, overriding responsive defaults above. */
-.story .story-copy .story-sentence { font-size: 36px; }
+.story:not(.story-animation) .story-copy .story-sentence { font-size: 36px; }
 .hero-copy h1 { font-size: 140px; font-weight: 300; }
 .hero-copy h1 > span { font-weight: 300; }
 .hero-copy h1 strong { font-weight: 700; }
