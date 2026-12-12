@@ -135,9 +135,8 @@ body { font-size: 24px; }
   .story .story-copy, .story-reverse .story-copy { order: 2; min-height: 245px; margin: 14px; padding: 30px 8vw; }
   .story-sentence { font-size: clamp(38px, 9vw, 60px); }
   .beyond-work { margin: 52px 0 72px; }
-  .beyond-heading { min-height: 280px; padding: 32px 6vw 110px; }
-  .beyond-icons { grid-template-columns: repeat(5, minmax(0, 1fr)); width: 88%; gap: 14px; margin: -88px auto 0; }
-  .beyond-icons img:nth-child(n + 6) { display: none; }
+  .beyond-heading { min-height: 280px; padding: 32px 6vw clamp(130px, 37vw, 290px); }
+  .beyond-icons { grid-template-columns: repeat(5, minmax(0, 1fr)); width: 88%; gap: 14px; margin: clamp(-260px, -34vw, -110px) auto 0; }
   .site-footer { padding-top: 72px; }
   .footer-main { width: 88%; min-height: 0; margin: -58px 0 36px; padding: 26px; }
   .footer-heading { font-size: clamp(28px, 7vw, 42px); }
