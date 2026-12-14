@@ -34,6 +34,7 @@
   gap: clamp(1px, .35vw, 5px);
   padding: 4px;
 }
+.image-mosaic.fit-screen-gallery.mosaic-animation { height: calc(100% - clamp(150px, 22vh, 240px)); }
 .image-mosaic.fit-screen-gallery.mosaic-gallery .tile {
   min-height: 0;
   margin: -5px;
@@ -43,7 +44,8 @@
   height: 100%;
   max-width: 115%;
   max-height: 115%;
-  object-fit: cover;
+  object-fit: contain;
+  background: transparent;
 }
 .image-mosaic.fit-screen-gallery.mosaic-gallery .tile:nth-child(7n + 1) { grid-column: span 4; grid-row: span 2; transform: translate(-4px, 5px) rotate(-1deg); }
 .image-mosaic.fit-screen-gallery.mosaic-gallery .tile:nth-child(7n + 2) { grid-column: span 3; grid-row: span 2; transform: translate(3px, -4px) rotate(1deg); }
@@ -60,8 +62,8 @@
   z-index: 3;
   overflow: hidden;
   margin: 0;
-  color: rgba(0, 0, 0, .4);
-  font: 700 clamp(40px, 9vw, 220px)/1 var(--display);
+  color: rgba(0, 0, 0, .3);
+  font: 700 clamp(44px, 9.9vw, 242px)/1 var(--display);
   letter-spacing: -.065em;
   text-align: center;
   white-space: nowrap;
