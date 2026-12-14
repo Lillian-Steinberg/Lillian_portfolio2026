@@ -23,6 +23,9 @@
     if (!m) return;
     var timer = null;
     var dismissed = false;
+    var isVideo = m.tagName === 'VIDEO';
+    var hovering = false;
+    var videoStarted = false;
 
     function prepare() {
       var nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight;
@@ -40,7 +43,17 @@
     function cancel() { clearTimeout(timer); timer = null; }
     function deactivate() { cancel(); tile.classList.remove('is-active'); }
 
+    if (isVideo) {
+      m.addEventListener('play', function () { videoStarted = true; });
+      m.addEventListener('ended', function () {
+        videoStarted = false;
+        if (!hovering) deactivate();
+      });
+    }
+
+    tile.addEventListener('mouseenter', function () { hovering = true; });
     tile.addEventListener('mousemove', function (e) {
+      hovering = true;
       if (reduced || dismissed || tile.classList.contains('is-active')) return;
       var p = prepare();
       if (!p) return;
@@ -50,14 +63,17 @@
       timer = setTimeout(function () { timer = null; tile.classList.add('is-active'); }, DWELL);
     });
     tile.addEventListener('click', function (e) {
+      if (isVideo) return;
       if (!tile.classList.contains('is-active')) return;
       if (e.target !== m && !e.target.closest('.video-play')) return;
       dismissed = true;
       deactivate();
     });
     tile.addEventListener('mouseleave', function () {
+      hovering = false;
       dismissed = false;
-      deactivate();
+      if (isVideo && videoStarted) cancel();
+      else deactivate();
     });
   });
 })();
