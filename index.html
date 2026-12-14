@@ -7,7 +7,7 @@
   <meta name="description" content="A selection of Lillian Steinberg's photography and visual stories.">
   <title>Lillian Steinberg — Selected Work</title>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="styles.css?v=home-shadow-scroll-v1">
+  <link rel="stylesheet" href="styles.css?v=home-shadow-scroll-v2">
   <link rel="stylesheet" href="site-updates.css?v=animated-text-36-v1">
 </head>
 <body class="home">
@@ -117,6 +117,16 @@
     <div class="footer-bottom"><span>© 2026 Lillian Steinberg</span><a href="#top">Back to top ↑</a><span>Made with intention</span></div>
   </footer>
   <script>
+    (() => {
+      const stories = document.querySelectorAll(".story:not(.story-animation)");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.documentElement.classList.add("scroll-reveal");
+      stories.forEach((story) => story.querySelectorAll(".photo-grid img").forEach((img, i) => img.style.setProperty("--delay", `${i * 450}ms`)));
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); }
+      }), { threshold: 0.25 });
+      stories.forEach((story) => io.observe(story));
+    })();
     document.querySelectorAll(".animation-preview[data-loop-end]").forEach((video) => {
       const loopEnd = Number(video.dataset.loopEnd);
       video.addEventListener("timeupdate", () => {

@@ -131,6 +131,7 @@ a { color: inherit; }
 
 .home { --soft-shadow: 0 18px 44px rgba(17, 5, 9, .42), 0 4px 14px rgba(17, 5, 9, .3); }
 .home .story-link:hover { box-shadow: 0 24px 54px rgba(17, 5, 9, .5), 0 5px 16px rgba(17, 5, 9, .32); }
-.scroll-reveal .story .photo-grid img { opacity: 0; transform: translateX(-90px); transition: transform .9s cubic-bezier(.2, .7, .2, 1) var(--delay, 0ms), opacity .7s ease var(--delay, 0ms); }
-.scroll-reveal .story-reverse .photo-grid img { transform: translateX(90px); }
+.scroll-reveal .story .photo-grid img { opacity: 0; transform: translateX(-38vw); transition: transform 1.9s cubic-bezier(.22, .61, .36, 1) var(--delay, 0ms), opacity 1.2s ease var(--delay, 0ms); }
+.scroll-reveal .story { overflow-x: clip; }
+.scroll-reveal .story-reverse .photo-grid img { transform: translateX(38vw); }
 .scroll-reveal .story.in-view .photo-grid img { opacity: 1; transform: none; }
