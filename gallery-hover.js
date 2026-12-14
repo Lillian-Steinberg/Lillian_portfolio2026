@@ -22,6 +22,7 @@
     var m = tile.querySelector('img, video');
     if (!m) return;
     var timer = null;
+    var dismissed = false;
 
     function prepare() {
       var nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight;
@@ -40,7 +41,7 @@
     function deactivate() { cancel(); tile.classList.remove('is-active'); }
 
     tile.addEventListener('mousemove', function (e) {
-      if (reduced || tile.classList.contains('is-active')) return;
+      if (reduced || dismissed || tile.classList.contains('is-active')) return;
       var p = prepare();
       if (!p) return;
       var inside = Math.hypot(e.clientX - p.cx, e.clientY - p.cy) <= p.radius;
@@ -48,6 +49,15 @@
       if (timer) return;
       timer = setTimeout(function () { timer = null; tile.classList.add('is-active'); }, DWELL);
     });
-    tile.addEventListener('mouseleave', deactivate);
+    tile.addEventListener('click', function (e) {
+      if (!tile.classList.contains('is-active')) return;
+      if (e.target !== m && !e.target.closest('.video-play')) return;
+      dismissed = true;
+      deactivate();
+    });
+    tile.addEventListener('mouseleave', function () {
+      dismissed = false;
+      deactivate();
+    });
   });
 })();

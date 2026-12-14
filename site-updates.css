@@ -78,6 +78,7 @@
   aspect-ratio: auto;
 }
 .brand-icons .brand-logo-bl { height: clamp(10px, 3.5vw, 28px); }
+.brand-icons .brand-logo-large { height: clamp(30px, 10.5vw, 84px); }
 
 /* Scroll-linked, subtle slide-in for each alternating project image row. */
 @supports (animation-timeline: view()) {
