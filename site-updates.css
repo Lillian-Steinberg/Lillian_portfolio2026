@@ -165,3 +165,5 @@ body { font-size: 24px; }
   .story.story-animation .story-copy { aspect-ratio: 32 / 21; }
   .story.story-animation .story-sentence { font-size: clamp(14px, 4vw, 16px); }
 }
+
+.story.story-animation .story-sentence { font-size: 36px; }
