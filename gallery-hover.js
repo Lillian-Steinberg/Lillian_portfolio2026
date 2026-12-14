@@ -1,6 +1,6 @@
 (function () {
-  var RADIUS = 0.2;
-  var DWELL = 800;
+  var RADIUS = 0.5;
+  var DWELL = 300;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll('.mosaic-animation .tile video').forEach(function (video) {

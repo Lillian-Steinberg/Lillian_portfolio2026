@@ -66,6 +66,18 @@
   aspect-ratio: 1;
   object-fit: contain;
 }
+.brand-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.brand-icons img {
+  width: auto;
+  height: clamp(20px, 7vw, 56px);
+  max-width: 100%;
+  aspect-ratio: auto;
+}
+.brand-icons .brand-logo-bl { height: clamp(10px, 3.5vw, 28px); }
 
 /* Scroll-linked, subtle slide-in for each alternating project image row. */
 @supports (animation-timeline: view()) {
