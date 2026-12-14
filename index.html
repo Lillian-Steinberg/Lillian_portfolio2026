@@ -7,7 +7,7 @@
   <meta name="description" content="A selection of Lillian Steinberg's photography and visual stories.">
   <title>Lillian Steinberg — Selected Work</title>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="styles.css?v=home-shadow-scroll-v2">
+  <link rel="stylesheet" href="styles.css?v=home-image-shadows-v1">
   <link rel="stylesheet" href="site-updates.css?v=animated-text-36-v1">
 </head>
 <body class="home">
@@ -114,9 +114,10 @@
       </span>
       <span class="footer-arrow" aria-hidden="true">↗</span>
     </a>
-    <div class="footer-bottom"><span>© 2026 Lillian Steinberg</span><a href="#top">Back to top ↑</a><span>Made with intention</span></div>
+    <div class="footer-bottom"><span>© 2026 Lillian Steinberg</span><a class="back-to-top" href="#top">Back to top ↑</a><span>Made with intention</span></div>
   </footer>
   <script>
+    let restartScrollReveals = () => {};
     (() => {
       const stories = document.querySelectorAll(".story:not(.story-animation)");
       if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -126,12 +127,41 @@
         if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); }
       }), { threshold: 0.25 });
       stories.forEach((story) => io.observe(story));
+      restartScrollReveals = () => {
+        io.disconnect();
+        document.documentElement.classList.add("reveal-resetting");
+        stories.forEach((story) => story.classList.remove("in-view"));
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            document.documentElement.classList.remove("reveal-resetting");
+            stories.forEach((story) => io.observe(story));
+          });
+        });
+      };
     })();
     document.querySelectorAll(".animation-preview[data-loop-end]").forEach((video) => {
       const loopEnd = Number(video.dataset.loopEnd);
       video.addEventListener("timeupdate", () => {
         if (video.currentTime >= loopEnd) video.currentTime = 0;
       });
+    });
+    let scrollResetTimer;
+    let waitingForTop = false;
+    const finishTopScroll = () => {
+      clearTimeout(scrollResetTimer);
+      scrollResetTimer = setTimeout(() => {
+        waitingForTop = false;
+        restartScrollReveals();
+      }, 200);
+    };
+    window.addEventListener("scroll", () => {
+      if (waitingForTop) finishTopScroll();
+    }, { passive: true });
+    document.querySelector(".back-to-top").addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      document.querySelectorAll("video").forEach((video) => video.load());
+      waitingForTop = true;
+      finishTopScroll();
     });
   </script>
 </body>
